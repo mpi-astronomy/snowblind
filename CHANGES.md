@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-03
+
 ### Added
 
 - `StreamCleanStep` cleans full-frame NIRSpec exposures. The IRS2 read
@@ -545,7 +547,8 @@ First release.
 - Steps register as stpipe plugins and run with `strun` or as pipeline
   hooks.
 
-[Unreleased]: https://github.com/mpi-astronomy/snowblind/compare/1.4.1...HEAD
+[Unreleased]: https://github.com/mpi-astronomy/snowblind/compare/1.5.0...HEAD
+[1.5.0]: https://github.com/mpi-astronomy/snowblind/compare/1.4.1...1.5.0
 [1.4.1]: https://github.com/mpi-astronomy/snowblind/compare/1.4.0...1.4.1
 [1.4.0]: https://github.com/mpi-astronomy/snowblind/compare/1.3.1...1.4.0
 [1.3.1]: https://github.com/mpi-astronomy/snowblind/compare/1.3.0...1.3.1
