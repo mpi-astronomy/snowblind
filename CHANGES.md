@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-21
+
+- `ResetRampFitStep` gives no rate (NaN) at pixels flagged DO_NOT_USE in
+  the rate and rateints, as the jwst `ramp_fit` step does. It fitted
+  pixels flagged before the ramp fit, such as those the superbias
+  reference marks DO_NOT_USE, so the rate held values there that the
+  `flat_field` step of `calwebb_image2` then set to NaN. The cal files do
+  not change.
+
 ## [1.5.0] - 2026-12-03
 
 ### Added
@@ -547,7 +556,8 @@ First release.
 - Steps register as stpipe plugins and run with `strun` or as pipeline
   hooks.
 
-[Unreleased]: https://github.com/mpi-astronomy/snowblind/compare/1.5.0...HEAD
+[Unreleased]: https://github.com/mpi-astronomy/snowblind/compare/1.5.1...HEAD
+[1.5.1]: https://github.com/mpi-astronomy/snowblind/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/mpi-astronomy/snowblind/compare/1.4.1...1.5.0
 [1.4.1]: https://github.com/mpi-astronomy/snowblind/compare/1.4.0...1.4.1
 [1.4.0]: https://github.com/mpi-astronomy/snowblind/compare/1.3.1...1.4.0
