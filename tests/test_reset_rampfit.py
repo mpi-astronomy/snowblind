@@ -135,6 +135,34 @@ def test_call_carries_chargeloss_into_the_rate_products(tmp_path):
     assert rateints.dq[0, 3, 3] & CHARGELOSS
 
 
+def test_call_gives_nan_in_the_rate_at_a_do_not_use_pixel(tmp_path):
+    """ResetRampFitStep.call on a ramp whose pixeldq is DO_NOT_USE at one pixel gives NaN data and err there in the
+    rate."""
+    rn, gain, bias = reference_files(tmp_path)
+    model = make_ramp()
+    model.pixeldq[3, 3] = DO_NOT_USE
+
+    rate, _ = ResetRampFitStep.call(model, sigma_b=15.0, override_readnoise=rn, override_gain=gain, override_superbias=bias)
+
+    assert np.isnan(rate.data[3, 3])
+    assert np.isnan(rate.err[3, 3])
+
+
+def test_call_gives_nan_in_the_rateints_at_a_do_not_use_pixel(tmp_path):
+    """ResetRampFitStep.call on a ramp whose pixeldq is DO_NOT_USE at one pixel gives NaN data and err there in the
+    rateints."""
+    rn, gain, bias = reference_files(tmp_path)
+    model = make_ramp()
+    model.pixeldq[3, 3] = DO_NOT_USE
+
+    _, rateints = ResetRampFitStep.call(
+        model, sigma_b=15.0, override_readnoise=rn, override_gain=gain, override_superbias=bias
+    )
+
+    assert np.isnan(rateints.data[0, 3, 3])
+    assert np.isnan(rateints.err[0, 3, 3])
+
+
 def test_call_logs_the_pixels_its_jump_search_flags(tmp_path, caplog):
     """ResetRampFitStep.call on a ramp with one unflagged 500 DN jump logs one pixel found by its jump search."""
     rn, gain, bias = reference_files(tmp_path)

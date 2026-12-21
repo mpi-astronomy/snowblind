@@ -14,6 +14,7 @@ import logging
 import asdf
 import numpy as np
 from jwst import datamodels
+from jwst.lib.pipe_utils import match_nans_and_flags
 from jwst.ramp_fitting.ramp_fit_step import (
     create_image_model,
     create_integration_model,
@@ -338,6 +339,9 @@ class ResetRampFitStep(Step):
         int_model.meta.cal_step.ramp_fit = "COMPLETE"
         self.set_cal_step(int_model, "COMPLETE")
         _carry_chargeloss(result.groupdq, out_model, int_model)
+        # match how jwst's ramp fit works; set NaN at DO_NOT_USE pixels
+        match_nans_and_flags(out_model)
+        match_nans_and_flags(int_model)
 
         # the pipeline's product names, from the exposure's file name (inside a hook stpipe has no other name
         # to go by); left to stpipe, a two-model result would get indexed names

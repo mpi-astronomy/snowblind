@@ -684,7 +684,9 @@ point counting as one of the resultants the search needs; on shorter
 ramps the fit runs without it and the step warns. On two groups nothing
 flags jumps at all, since the jwst jump step does not search two-group
 ramps either. Pixels with zero read noise, or with no usable difference
-left to fit, get no rate and are flagged DO_NOT_USE.
+left to fit, get no rate and are flagged DO_NOT_USE. Pixels the DQ marks
+DO_NOT_USE before the fit, from the mask or superbias reference for
+example, get no rate either, as in the jwst ramp fit.
 
 Dispersed exposures
 -------------------
